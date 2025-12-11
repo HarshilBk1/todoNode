@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User List</title>
+
+    <style>
+        h1{
+
+         
+        width: 90%;
+        font-size: 40px;
+        font-weight: 600;
+        color: transparent;
+        background-image: linear-gradient(to right ,#2e00ad, #f52900, #48ff00, #75fc27, #553c9a);
+      /* rgb(39, 0, 148)-background-clip: text; */
+        background-clip: text;    
+        background-size: 200%;
+        background-position: -200%;
+        animation: animated-gradient 2s infinite alternate-reverse;
+        }
+
+        @keyframes animated-gradient{
+        to{
+            background-position: 200%;
+        }
+        }
+        .deleteBtn{
+            background-color: transparent;
+            color: red;
+            border: 1px solid red;
+            cursor: pointer;
+        }
+        .updateBtn{
+            background-color: transparent;
+            border:1px solid #48ff00;
+            color: #48ff00;
+            cursor:pointer;
+        }
+        .frame{
+            width: 500px;
+            border: 1px solid rgb(146, 146, 146);
+           
+            margin: 0px auto 20px auto;
+            padding-left: 20px;
+            padding-bottom: 20px;   
+        }
+
+    </style>
+
+
+
+
+
+
+</head>
+<body style="background-color: black;">
+<h1 style="color:white; text-align:center;">All TODOS List</h1>
+<a href="/create" style="color:#48ff00;">Add New User</a>
+<br><br>
+
+<% users.forEach(user => { %>
+    <div class="frame" id="user-<%= user.id %>">
+        <h2 style="color:white;">Passenger: <%= user.name %></h2>
+
+        <button class="deleteBtn" onclick="deleteUser('<%= user.id %>')">Delete</button>
+        ,
+        <a class="updateBtn" href="/edit/<%= user.id %>">Update</a>
+    </div>
+<% }) %>
+
+<script>
+function deleteUser(id) {
+    fetch(`/delete/${id}`, { method: "DELETE" })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById(`user-${id}`).remove();
+        }
+    });
+}
+</script>
+
+
+</body>
+</html>

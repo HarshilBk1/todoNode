@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Registration Form</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Asap&family=Roboto:ital,wght@0,500;0,900;1,500&display=swap");
+body {
+  margin: 0px;
+  padding: 0px;
+  font-family: "Asap", sans-serif;
+  background-color: #fdfdfe;
+}
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #2400f1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    /* background-image: url('https://static.vecteezy.com/system/resources/thumbnails/040/940/567/small/songkran-water-festival-travel-thailand-flowers-in-a-water-bowl-water-splashing-thailand-tourism-architecture-banner-design-on-cloud-and-sky-blue-background-eps-10-illustration-vector.jpg'); */
+    background-color: black;
+    background-repeat: none;
+            /* background-size: 100%; */
+
+        }
+form h2{
+    position: absolute;
+    top: 10px;
+    left: 31%;
+    /* width: 90%; */
+    font-size: 60px;
+    font-weight: 600;
+    color: transparent;
+    background-image: linear-gradient(to right ,#2e00ad, #f52900, #48ff00, #75fc27, #553c9a);
+  /* rgb(39, 0, 148)-background-clip: text; */
+    background-clip: text;    
+    background-size: 200%;
+    background-position: -200%;
+    animation: animated-gradient 2s infinite alternate-reverse;      
+}
+@keyframes animated-gradient{
+  to{
+    background-position: 200%;
+  }
+}
+.orangeColor{
+    border: 1px solid rgb(255, 0, 0);
+    border-radius:12px ;
+    padding: 10px;
+   
+}
+.form-box{
+    width: 350px;
+    padding: 25px;
+    background:transparent;  
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.9);
+    } 
+
+.form-box label{
+    font-weight: 600;
+    display: block;
+    margin-top: 10px;
+}
+
+        .form-box input, .form-box select{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .form-box button{
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background-color: transparent;
+            color: white;
+            border: 1px solid red;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            
+        }
+
+        .form-box button:hover{
+            border: 2px solid red;
+        }
+
+
+
+.box-card {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    top: 80px;  
+    left: 100px;
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+    cursor: pointer;
+    animation: rotate3d 8s infinite linear;
+}
+
+.box-card:hover {
+}
+
+.face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    backface-visibility: visible;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #2a2a2a,transparent);
+    border: 2px solid #646cff;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.face::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    top: -100%;
+    left: -100%;
+    transition: all 0.5s ease;
+    transform: translateZ(20px);
+}
+
+.face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(248, 241, 241, 0.05) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.face:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+.face:hover::after {
+    opacity: 1;
+}
+
+.front {
+    transform: translateZ(100px);
+    border-color: #0310ff;
+}
+
+.back {
+    transform: translateZ(-100px) rotateY(180deg);
+    border-color: #008da0;
+}
+
+.right {
+    transform: translateX(100px) rotateY(90deg);
+    border-color: #00ff08;
+}
+
+.left {
+    transform: translateX(-100px) rotateY(-90deg);
+    border-color: #ff0256;
+}
+
+.top {
+    transform: translateY(-100px) rotateX(90deg);
+    border-color: #ffc107;
+}
+
+.bottom {
+    transform: translateY(100px) rotateX(-90deg);
+    border-color: #551461;
+}
+
+@keyframes rotate3d {
+    0% {
+        transform: rotateX(0) rotateY(0);
+    }
+    25% {
+        transform: rotateX(90deg) rotateY(90deg);
+    }
+    50% {
+        transform: rotateX(180deg) rotateY(180deg);
+    }
+    75% {
+        transform: rotateX(270deg) rotateY(270deg);
+    }
+    100% {
+        transform: rotateX(360deg) rotateY(360deg);
+    }
+}
+textarea{
+    background-color: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
+    </style>
+
+</head>
+<body>
+    
+
+        <form class="form-box" action="/add" method="post">
+            <h2>TODO</h2>
+            <!-- <img src="https://png.pngtree.com/png-vector/20220610/ourmid/pngtree-blue-bus-vektor-png-image_4938752.png" alt="" style="position: absolute;"> -->
+    
+            <label style="color: white;">ADD TODO :</label>
+            <input type="text" name="name" placeholder="ENTER TODO" style="background-color: transparent; color: white;" required>
+          
+
+            <button type="submit">COMPLEATE</button>
+        </form>
+
+         <!-- <div class="box-card">
+            <div class="face front" style="color: #0310ff; ">Travel</div>
+            <div class="face back" style="color: #008da0;">Travel</div>
+            <div class="face right" style="color: #00ff08;">Travel</div>
+            <div class="face left" style="color: #ff0256;">Travel</div>
+            <div class="face top" style="color: #ffc107;">Travel</div>
+            <div class="face bottom" style="color: #5a0069;">Travel</div>
+        </div> -->
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Passenger</title>
+</head>
+
+<body style="background:black;">
+
+<h1 style="color:white; text-align:center;">Edit Y TODO</h1>
+
+<form action="/edit/<%= user.id %>" method="POST" style="width:350px; margin:0 auto; color:white;">
+
+    <label>Name:</label>
+    <input type="text" name="name" value="<%= user.name %>" required
+           style="width:100%; padding:8px; background:transparent; color:white;">
+
+    <br><br>
+
+   
+    <br><br>
+
+    <button type="submit" style="padding:10px 20px;">Update</button>
+</form>
+
+</body>
+</html>
